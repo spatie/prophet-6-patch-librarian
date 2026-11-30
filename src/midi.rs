@@ -46,7 +46,7 @@ pub fn receive(slots: &[u16], mut progress: impl FnMut(usize)) -> Result<Vec<Pat
     let (port, mut output) = {
         let (source, destination) = macos::prophet_ports()?.context(macos::NO_PORTS)?;
         let port = input
-            .find_port_by_id(source.to_string())
+            .find_port_by_id(&source.to_string())
             .context(macos::NO_PORTS)?;
         (port, macos::open_output(destination)?)
     };
@@ -240,7 +240,7 @@ mod macos {
 
     pub(super) fn open_output(id: u32) -> Result<MidiOutputConnection> {
         let output = MidiOutput::new(CLIENT_NAME).context("Could not initialize MIDI output")?;
-        let port = output.find_port_by_id(id.to_string()).context(NO_PORTS)?;
+        let port = output.find_port_by_id(&id.to_string()).context(NO_PORTS)?;
         connect_output(output, &port)
     }
 

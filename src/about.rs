@@ -13,7 +13,7 @@ pub(crate) fn open(cx: &mut App) -> AnyWindowHandle {
     );
     gpui_kit::open_window(
         WindowOptions {
-            window_bounds: Some(WindowBounds::centered(size(px(568.), px(504.)), cx)),
+            window_bounds: Some(WindowBounds::centered(None, size(px(568.), px(504.)), cx)),
             titlebar: Some(TitlebarOptions {
                 title: Some(format!("About {}", crate::TITLE).into()),
                 ..Default::default()
