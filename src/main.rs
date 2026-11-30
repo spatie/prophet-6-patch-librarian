@@ -200,7 +200,7 @@ fn open_main_window(
     let options = WindowOptions::default();
     gpui_kit::open_window(
         WindowOptions {
-            window_bounds: Some(WindowBounds::centered(size(px(1100.), px(700.)), cx)),
+            window_bounds: Some(WindowBounds::centered(None, size(px(1100.), px(700.)), cx)),
             window_min_size: Some(size(px(880.), px(590.))),
             titlebar: Some(TitlebarOptions {
                 title: Some(TITLE.into()),
